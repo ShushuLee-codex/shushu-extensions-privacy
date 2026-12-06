@@ -1,0 +1,69 @@
+:root {
+  --text: #1a1a1a;
+  --muted: #555;
+  --bg: #fafafa;
+  --card: #ffffff;
+  --accent: #c00;
+  --line: #e6e6e6;
+  --max: 40rem;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body {
+  margin: 0;
+  font-family: "Inter", "Noto Sans", "Liberation Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+header, main, footer { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+header {
+  padding-top: 2.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0.6rem 0 0.4rem; }
+h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+.lede { color: var(--muted); margin: 0; }
+.updated { color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0; }
+.callout {
+  background: #fff4f4;
+  border-left: 4px solid var(--accent);
+  padding: 0.85rem 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+ul { padding-left: 1.2rem; }
+li { margin: 0.35rem 0; }
+.cards { list-style: none; padding: 0; margin: 1.5rem 0; }
+.cards li { margin: 0 0 0.9rem; }
+.cards a {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+}
+.cards a:hover { border-color: var(--accent); }
+.cards strong { color: var(--accent); display: block; font-size: 1.05rem; }
+.cards span { color: var(--muted); font-size: 0.92rem; }
+.meta { margin: 1.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+main { padding-top: 1.5rem; padding-bottom: 2.5rem; }
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 1.25rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer a { color: inherit; }
+.back { display: inline-block; margin-bottom: 0.75rem; font-size: 0.92rem; }
