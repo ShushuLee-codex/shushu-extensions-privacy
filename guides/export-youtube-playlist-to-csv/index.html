@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Export a YouTube Playlist to CSV, Excel, JSON or TXT (Step by Step)</title>
+  <meta name="description" content="Three ways to export a YouTube playlist to CSV or Excel: Google Takeout, the YouTube Data API, and a local browser extension. Compare what each gives you, including for playlists with 1,000+ videos.">
+  <link rel="canonical" href="https://shushulee-codex.github.io/shushu-extensions-privacy/guides/export-youtube-playlist-to-csv/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I export a YouTube playlist to CSV or Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a playlist on your own account, Google Takeout can export your playlists, but the files mainly list video IDs. For any public playlist you can open, a local browser extension such as Playlist Exporter for YouTube reads the playlist page and saves titles, links, channels and durations as a UTF-8 CSV that opens in Excel and Google Sheets. Developers can use the YouTube Data API playlistItems.list method with an API key or OAuth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export a YouTube playlist with 1,000+ videos without an API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Playlist Exporter for YouTube needs no API key and no Google Cloud project. It scrolls the playlist page automatically, shows live progress such as \"Loaded 400 of 1,051\", and has no export limit, up to YouTube's own playlist size of 5,000 videos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Google Takeout a good way to export YouTube playlists?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Takeout is the official way to download your own YouTube data, including your playlists. It only covers the account you sign in with, it can take from minutes to longer to arrive, and the playlist files mainly contain video IDs and timestamps rather than titles, channels or durations. It does not export someone else's playlist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export someone else's public YouTube playlist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Google Takeout only exports your own account, but the YouTube Data API can read public playlists, and a browser extension that reads the playlist page can export any public playlist you can open."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What columns does a playlist export contain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Playlist Exporter for YouTube exports position, title, video link, video ID, channel name, channel link, duration and an availability flag. It removes duplicates and can also save JSON, a TXT file with one link per line, or copy the list to the clipboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my exported playlist have fewer videos than YouTube shows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YouTube hides deleted, private and otherwise unavailable videos in playlists. Playlist Exporter reports how many videos were loaded out of how many the page claims, so you can see when entries are hidden."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to export a YouTube playlist to CSV, Excel, JSON or TXT",
+  "description": "Compare Google Takeout, the YouTube Data API and a local browser extension for exporting YouTube playlists.",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "mainEntityOfPage": "https://shushulee-codex.github.io/shushu-extensions-privacy/guides/export-youtube-playlist-to-csv/",
+  "author": { "@type": "Organization", "name": "Shenyang Sanyu Youshu Technology Co., Ltd." },
+  "publisher": { "@type": "Organization", "name": "Shenyang Sanyu Youshu Technology Co., Ltd." }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="sitenav" aria-label="Site">
+      <a href="../../">Home</a> · <a href="../../faq/">FAQ</a> · <a href="../export-youtube-playlist-to-csv/" aria-current="page">Guide: Export playlist to CSV</a> · <a href="../clear-youtube-watch-later/">Guide: Clear Watch Later</a>
+    </nav>
+    <p class="brand">Shenyang Sanyu Youshu Technology Co., Ltd.</p>
+    <h1>How to export a YouTube playlist to CSV, Excel, JSON or TXT</h1>
+    <p class="lede">YouTube has no built-in “download playlist as spreadsheet” button on the playlist page. This guide compares the three practical ways to get a playlist into a CSV, Excel sheet, JSON file or plain list of links, and what each one actually gives you.</p>
+    <p class="updated">Updated 24 December 2026</p>
+  </header>
+  <main>
+    <nav aria-label="On this page">
+      <ol class="toc">
+        <li><a href="#compare">Compare the three methods</a></li>
+        <li><a href="#takeout">Method 1: Google Takeout</a></li>
+        <li><a href="#api">Method 2: YouTube Data API</a></li>
+        <li><a href="#extension">Method 3: a local browser extension</a></li>
+        <li><a href="#excel">Opening the CSV in Excel or Google Sheets</a></li>
+        <li><a href="#missing">Why some videos are missing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="compare">
+      <h2>Compare the three methods</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Which playlists</th><th>What you get</th><th>Setup</th><th>Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Takeout</td>
+              <td>Only playlists in your own account</td>
+              <td>One file per playlist, mainly video IDs and the time each video was added; no titles, channels or durations</td>
+              <td>Sign in to Google, request an export, wait for the download link</td>
+              <td>An official archive of your own account data</td>
+            </tr>
+            <tr>
+              <td>YouTube Data API v3</td>
+              <td>Public and unlisted playlists; private playlists with the owner's authorization. Watch Later and watch history are not supported and return an empty list</td>
+              <td>JSON with up to 50 items per request; titles and positions are included, durations need a second request to <code>videos.list</code></td>
+              <td>Google Cloud project, API key or OAuth, and code or an API client; subject to daily quota</td>
+              <td>Developers and automated, repeated exports</td>
+            </tr>
+            <tr>
+              <td>Local browser extension</td>
+              <td>Any public playlist you can open, plus your own playlists while signed in</td>
+              <td>CSV, JSON or TXT with position, title, link, video ID, channel, channel link, duration and availability</td>
+              <td>Install from the Chrome Web Store; no API key, no account with the extension</td>
+              <td>A quick, readable spreadsheet of one playlist, including long playlists</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="takeout">
+      <h2>Method 1: Google Takeout (your own playlists)</h2>
+      <p>Google Takeout is Google's official export tool. It is the right choice if you want an archive of your own account.</p>
+      <ol>
+        <li>Go to <a href="https://takeout.google.com/">takeout.google.com</a> and sign in. If your channel belongs to a Brand Account, switch to that Brand Account first.</li>
+        <li>Click <strong>Deselect all</strong>, then tick <strong>YouTube and YouTube Music</strong>. Under “All YouTube data included” you can keep only playlists, so the export stays small.</li>
+        <li>Create the export and wait for Google's email with the download link.</li>
+        <li>Unzip the download and open the <code>playlists</code> folder. There is one file per playlist.</li>
+      </ol>
+      <h3>Limits to know</h3>
+      <ul>
+        <li>It only exports the account you sign in with, so it cannot export a playlist made by someone else.</li>
+        <li>The playlist files mainly list video IDs (and when each video was added), not titles, channels or durations. To get a readable table you have to look up each ID.</li>
+        <li>It is a batch export, not an instant download of one playlist.</li>
+      </ul>
+    </section>
+
+    <section id="api">
+      <h2>Method 2: YouTube Data API v3 (for developers)</h2>
+      <p>The official API is the most flexible option if you can write a little code or use an API client.</p>
+      <ol>
+        <li>Create a project in Google Cloud Console and enable <strong>YouTube Data API v3</strong>.</li>
+        <li>Create an API key (for public playlists) or OAuth credentials (for private playlists).</li>
+        <li>Call <code>GET https://youtube.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&amp;playlistId=PLAYLIST_ID&amp;maxResults=50</code>.</li>
+        <li>Follow <code>nextPageToken</code> until there are no more pages. Each page returns at most 50 items, so a playlist with 1,000 videos takes about 20 requests.</li>
+        <li>If you need durations, collect the video IDs and call <code>videos.list</code> with <code>part=contentDetails</code>, up to 50 IDs per request.</li>
+        <li>Convert the JSON to CSV with a script or spreadsheet.</li>
+      </ol>
+      <h3>Limits to know</h3>
+      <ul>
+        <li>According to Google's reference, unsupported playlist types such as watch history or Watch Later return an empty list.</li>
+        <li>Requests count against a daily quota, and you need to manage credentials.</li>
+      </ul>
+    </section>
+
+    <section id="extension">
+      <h2>Method 3: a local browser extension (no API key)</h2>
+      <p><a href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Playlist Exporter for YouTube: CSV, JSON, TXT</a> is a free Chrome extension that reads the playlist page you have open and saves the list as a file. It runs only in your browser and collects no data.</p>
+      <ol>
+        <li>Install the extension from the <a href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Chrome Web Store</a>.</li>
+        <li>Open the playlist on YouTube (a <code>youtube.com/playlist?list=…</code> page).</li>
+        <li>Click the extension icon and press <strong>Load</strong>. The extension scrolls the playlist automatically until every video has loaded, and shows progress such as “Loaded 400 of 1,051”. This matters for long playlists, because YouTube first shows only part of the list.</li>
+        <li>Choose <strong>CSV</strong>, <strong>JSON</strong> or <strong>TXT</strong> and download, or copy the list to the clipboard.</li>
+      </ol>
+      <h3>What the export contains</h3>
+      <ul>
+        <li>Position, title, video link, video ID, channel name, channel link, duration and an availability flag.</li>
+        <li>Duplicates are removed automatically.</li>
+        <li>TXT gives one video link per line, which is handy for notes, scripts or other tools.</li>
+        <li>The CSV is UTF-8 and protects against spreadsheet formula injection.</li>
+      </ul>
+      <h3>Limits to know</h3>
+      <ul>
+        <li>It exports playlists, not the videos themselves. It does not download video or audio.</li>
+        <li>It works on the playlist page in the tab you click it on; it cannot read a playlist you cannot open.</li>
+        <li>YouTube caps playlists at 5,000 videos, and the extension uses the same number as a safety stop.</li>
+      </ul>
+      <p><a class="cta" href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Get Playlist Exporter for YouTube (free)</a></p>
+    </section>
+
+    <section id="excel">
+      <h2>Opening the CSV in Excel or Google Sheets</h2>
+      <ul>
+        <li><strong>Excel:</strong> double-click the file, or use <em>Data → From Text/CSV</em> and choose UTF-8 so non-English titles display correctly.</li>
+        <li><strong>Google Sheets:</strong> use <em>File → Import → Upload</em> and choose the CSV.</li>
+        <li><strong>JSON:</strong> useful if you want to process the list with a script or import it into another tool.</li>
+      </ul>
+    </section>
+
+    <section id="missing">
+      <h2>Why some videos are missing</h2>
+      <p>YouTube hides deleted, private and unavailable videos in playlists, so the number of videos you can see can be lower than the count shown for the playlist. Playlist Exporter reports how many videos were loaded out of how many the page claims, so you know when entries are hidden rather than missed.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>How do I export a YouTube playlist to CSV or Excel?</h3>
+      <p>For a playlist on your own account, Google Takeout can export your playlists, but the files mainly list video IDs. For any public playlist you can open, a local browser extension such as Playlist Exporter for YouTube reads the playlist page and saves titles, links, channels and durations as a UTF-8 CSV that opens in Excel and Google Sheets. Developers can use the YouTube Data API <code>playlistItems.list</code> method with an API key or OAuth.</p>
+      <h3>Can I export a YouTube playlist with 1,000+ videos without an API key?</h3>
+      <p>Yes. Playlist Exporter for YouTube needs no API key and no Google Cloud project. It scrolls the playlist page automatically, shows live progress such as "Loaded 400 of 1,051", and has no export limit, up to YouTube's own playlist size of 5,000 videos.</p>
+      <h3>Is Google Takeout a good way to export YouTube playlists?</h3>
+      <p>Takeout is the official way to download your own YouTube data, including your playlists. It only covers the account you sign in with, it can take from minutes to longer to arrive, and the playlist files mainly contain video IDs and timestamps rather than titles, channels or durations. It does not export someone else's playlist.</p>
+      <h3>Can I export someone else's public YouTube playlist?</h3>
+      <p>Yes. Google Takeout only exports your own account, but the YouTube Data API can read public playlists, and a browser extension that reads the playlist page can export any public playlist you can open.</p>
+      <h3>What columns does a playlist export contain?</h3>
+      <p>Playlist Exporter for YouTube exports position, title, video link, video ID, channel name, channel link, duration and an availability flag. It removes duplicates and can also save JSON, a TXT file with one link per line, or copy the list to the clipboard.</p>
+      <h3>Why does my exported playlist have fewer videos than YouTube shows?</h3>
+      <p>YouTube hides deleted, private and otherwise unavailable videos in playlists. Playlist Exporter reports how many videos were loaded out of how many the page claims, so you can see when entries are hidden.</p>
+    </section>
+
+    <p class="meta">Related: <a href="../../faq/">FAQ for both extensions</a> · <a href="../clear-youtube-watch-later/">How to clear YouTube Watch Later in bulk</a> · <a href="../../playlist-exporter/">Playlist Exporter privacy policy</a><br>
+    Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.</p>
+  </main>
+  <footer>
+    <p>© 2026 沈阳三余有书科技有限公司 (Shenyang Sanyu Youshu Technology Co., Ltd.)</p>
+  </footer>
+</body>
+</html>

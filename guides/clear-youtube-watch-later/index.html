@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Clear YouTube Watch Later in Bulk and Back It Up to CSV First</title>
+  <meta name="description" content="How to clear YouTube Watch Later in bulk, remove watched or unavailable videos, and back up Watch Later to CSV before clearing. Manual steps, YouTube's own options and a local browser extension compared.">
+  <link rel="canonical" href="https://shushulee-codex.github.io/shushu-extensions-privacy/guides/clear-youtube-watch-later/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I clear my YouTube Watch Later list in bulk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the Watch Later list's three-dot menu for bulk options such as removing watched videos; what YouTube offers can vary. When YouTube doesn't offer a bulk remove option that fits, you can remove videos one by one from each video's menu, or use Watch Later Cleaner for YouTube, which first saves a CSV backup and then removes all videos, only watched ones, only unavailable ones, or the first N, through YouTube's own Remove from Watch later menu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I back up YouTube Watch Later to CSV before clearing it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Takeout includes Watch Later as a CSV in the playlists folder, but it mainly lists video IDs and save dates, not titles. Watch Later Cleaner for YouTube downloads a CSV backup of the list as shown on the page, with title, link, video ID, channel, duration, availability and watched percentage, and keeps removal locked until that backup is downloaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove only watched videos from Watch Later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your Watch Later menu offers Remove watched videos, you can use it. Otherwise, in Watch Later Cleaner choose Only watched videos: it removes items whose progress bar shows 90% or more watched and keeps the rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove deleted or private videos from Watch Later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the Watch Later list's three-dot menu and choose Show unavailable videos so the hidden entries appear. Then remove them one by one, or in Watch Later Cleaner choose Only unavailable videos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to bulk remove Watch Later videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Watch Later Cleaner removes about one video every 3 seconds, so 100 videos take about 5 minutes. You can pause, resume or stop at any time and download a removal log at the end. Keep the YouTube tab open while it runs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the YouTube Data API read or clear Watch Later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google's API reference says unsupported playlist types such as watch history or Watch Later return an empty list, so tools that work with Watch Later read the page in your browser or use a Google Takeout export."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to clear YouTube Watch Later in bulk and back it up to CSV first",
+  "description": "Manual steps, YouTube's own options and a local browser extension for clearing Watch Later, with a CSV backup first.",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "mainEntityOfPage": "https://shushulee-codex.github.io/shushu-extensions-privacy/guides/clear-youtube-watch-later/",
+  "author": { "@type": "Organization", "name": "Shenyang Sanyu Youshu Technology Co., Ltd." },
+  "publisher": { "@type": "Organization", "name": "Shenyang Sanyu Youshu Technology Co., Ltd." }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="sitenav" aria-label="Site">
+      <a href="../../">Home</a> · <a href="../../faq/">FAQ</a> · <a href="../export-youtube-playlist-to-csv/">Guide: Export playlist to CSV</a> · <a href="../clear-youtube-watch-later/" aria-current="page">Guide: Clear Watch Later</a>
+    </nav>
+    <p class="brand">Shenyang Sanyu Youshu Technology Co., Ltd.</p>
+    <h1>How to clear YouTube Watch Later in bulk and back it up to CSV first</h1>
+    <p class="lede">Watch Later can grow to thousands of videos. This guide explains how to keep a copy first, how to remove watched or unavailable videos, and how to clear the list in bulk when YouTube doesn't offer a bulk remove option that fits what you want to do.</p>
+    <p class="updated">Updated 24 December 2026</p>
+  </header>
+  <main>
+    <div class="callout"><strong>Back up first.</strong> Removing videos from Watch Later is easy to regret if a few of them were things you still meant to watch. Save a copy of the list before you clear anything.</div>
+
+    <nav aria-label="On this page">
+      <ol class="toc">
+        <li><a href="#backup">Step 1: back up Watch Later to CSV</a></li>
+        <li><a href="#options">Step 2: see what YouTube offers on your account</a></li>
+        <li><a href="#manual">Removing videos one by one</a></li>
+        <li><a href="#extension">Bulk removal with a local browser extension</a></li>
+        <li><a href="#unavailable">Removing unavailable, deleted or private videos</a></li>
+        <li><a href="#watched">Removing only watched videos</a></li>
+        <li><a href="#compare">Compare the options</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="backup">
+      <h2>Step 1: back up Watch Later to CSV</h2>
+      <h3>Option A: Google Takeout</h3>
+      <ol>
+        <li>Go to <a href="https://takeout.google.com/">takeout.google.com</a>, sign in, click <strong>Deselect all</strong> and tick <strong>YouTube and YouTube Music</strong>. Keeping only playlists keeps the export small.</li>
+        <li>Create the export and download it from the link in Google's email.</li>
+        <li>Unzip it and open the <code>playlists</code> folder. Watch Later is saved as its own CSV (for English exports, usually <code>Watch later-videos.csv</code>).</li>
+      </ol>
+      <p>The Takeout file is an official record, but it mainly lists video IDs and the date each video was saved, not titles, channels or durations.</p>
+      <h3>Option B: a CSV backup with titles</h3>
+      <p><a href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Watch Later Cleaner for YouTube: backup &amp; bulk remove</a> reads the Watch Later page in your browser and downloads a CSV with position, title, link, video ID, channel, channel link, duration, availability and watched percentage. Removal stays locked until this backup has been downloaded.</p>
+      <p>Note: YouTube hides unavailable videos by default, so turn on <strong>Show unavailable videos</strong> first if you want them in the backup.</p>
+    </section>
+
+    <section id="options">
+      <h2>Step 2: see what YouTube offers on your account</h2>
+      <p>Open your Watch Later list on youtube.com and click the three-dot menu (⋮) at the top of the list. Depending on your account and YouTube's current interface, it may include options such as <strong>Remove watched videos</strong> and <strong>Show unavailable videos</strong>. Use any built-in option that does what you need.</p>
+      <p>When YouTube doesn't offer a bulk remove option, or not the one you need (for example, clearing everything, or removing only the first N videos), the remaining choices are removing videos one by one or using a tool that clicks YouTube's own remove menu for you.</p>
+    </section>
+
+    <section id="manual">
+      <h2>Removing videos one by one</h2>
+      <ol>
+        <li>Open Watch Later.</li>
+        <li>Hover over a video and click its three-dot menu.</li>
+        <li>Choose <strong>Remove from Watch later</strong>.</li>
+      </ol>
+      <p>This is fine for a handful of videos, but slow for hundreds.</p>
+    </section>
+
+    <section id="extension">
+      <h2>Bulk removal with a local browser extension</h2>
+      <p>Watch Later Cleaner for YouTube is a free Chrome extension that removes videos through YouTube's own “Remove from Watch later” menu item, one at a time, after you have downloaded a backup.</p>
+      <ol>
+        <li>Install it from the <a href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Chrome Web Store</a>.</li>
+        <li>Open your Watch Later list and click the extension icon.</li>
+        <li>Click <strong>Download backup</strong> to save the CSV. The removal options unlock after that.</li>
+        <li>Choose what to remove: <strong>All videos</strong>, <strong>Only watched videos</strong> (progress 90% or more), <strong>Only unavailable videos</strong>, or the <strong>first N</strong> videos.</li>
+        <li>Confirm twice. The extension removes the chosen videos at about 3 seconds per video. You can pause, resume or stop, and download a removal log at the end. Keep the tab open while it runs.</li>
+      </ol>
+      <h3>Good to know</h3>
+      <ul>
+        <li>It finds the remove option from the data YouTube attaches to each row, not from English text, so it works when YouTube is in another language.</li>
+        <li>It also works on your own playlists and on Liked videos.</li>
+        <li>If a menu item cannot be matched safely, it does not click, records a failure, and stops after 3 failures in a row.</li>
+        <li>It needs no sign-in with the extension, runs locally and collects no data. It uses only the <code>activeTab</code> and <code>scripting</code> permissions.</li>
+      </ul>
+      <p><a class="cta" href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Get Watch Later Cleaner for YouTube (free)</a></p>
+    </section>
+
+    <section id="unavailable">
+      <h2>Removing unavailable, deleted or private videos</h2>
+      <ol>
+        <li>On the Watch Later list, open the three-dot menu and choose <strong>Show unavailable videos</strong>. Otherwise the deleted or private entries stay hidden.</li>
+        <li>Remove the greyed-out entries one by one, or use Watch Later Cleaner with <strong>Only unavailable videos</strong>.</li>
+      </ol>
+      <p>Watch Later Cleaner treats a video as unavailable when its title is a bracketed placeholder (for example “[Deleted video]”) and it has no channel and no duration.</p>
+    </section>
+
+    <section id="watched">
+      <h2>Removing only watched videos</h2>
+      <p>If the list's menu offers <strong>Remove watched videos</strong>, that is the quickest route. If it doesn't, Watch Later Cleaner's <strong>Only watched videos</strong> option removes videos whose progress bar shows 90% or more watched and leaves the rest.</p>
+    </section>
+
+    <section id="compare">
+      <h2>Compare the options</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Option</th><th>Backup with titles</th><th>Remove all</th><th>Only watched</th><th>Only unavailable</th><th>First N</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>YouTube menus, by hand</td><td>No (use Takeout or an extension)</td><td>One by one</td><td>If your menu offers it</td><td>One by one, after showing unavailable videos</td><td>One by one</td></tr>
+            <tr><td>Google Takeout</td><td>No: mainly video IDs and save dates</td><td>Not applicable (export only)</td><td>Not applicable</td><td>Not applicable</td><td>Not applicable</td></tr>
+            <tr><td>YouTube Data API</td><td colspan="5">Not supported: Google's reference says Watch Later returns an empty list</td></tr>
+            <tr><td>Watch Later Cleaner for YouTube</td><td>Yes, CSV required before removal</td><td>Yes</td><td>Yes (90% or more)</td><td>Yes, after showing unavailable videos</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>How do I clear my YouTube Watch Later list in bulk?</h3>
+      <p>Check the Watch Later list's three-dot menu for bulk options such as removing watched videos; what YouTube offers can vary. When YouTube doesn't offer a bulk remove option that fits, you can remove videos one by one from each video's menu, or use Watch Later Cleaner for YouTube, which first saves a CSV backup and then removes all videos, only watched ones, only unavailable ones, or the first N, through YouTube's own Remove from Watch later menu.</p>
+      <h3>How do I back up YouTube Watch Later to CSV before clearing it?</h3>
+      <p>Google Takeout includes Watch Later as a CSV in the playlists folder, but it mainly lists video IDs and save dates, not titles. Watch Later Cleaner for YouTube downloads a CSV backup of the list as shown on the page, with title, link, video ID, channel, duration, availability and watched percentage, and keeps removal locked until that backup is downloaded.</p>
+      <h3>How do I remove only watched videos from Watch Later?</h3>
+      <p>If your Watch Later menu offers Remove watched videos, you can use it. Otherwise, in Watch Later Cleaner choose Only watched videos: it removes items whose progress bar shows 90% or more watched and keeps the rest.</p>
+      <h3>How do I remove deleted or private videos from Watch Later?</h3>
+      <p>Open the Watch Later list's three-dot menu and choose Show unavailable videos so the hidden entries appear. Then remove them one by one, or in Watch Later Cleaner choose Only unavailable videos.</p>
+      <h3>How long does it take to bulk remove Watch Later videos?</h3>
+      <p>Watch Later Cleaner removes about one video every 3 seconds, so 100 videos take about 5 minutes. You can pause, resume or stop at any time and download a removal log at the end. Keep the YouTube tab open while it runs.</p>
+      <h3>Can the YouTube Data API read or clear Watch Later?</h3>
+      <p>No. Google's API reference says unsupported playlist types such as watch history or Watch Later return an empty list, so tools that work with Watch Later read the page in your browser or use a Google Takeout export.</p>
+    </section>
+
+    <p class="meta">Related: <a href="../../faq/">FAQ for both extensions</a> · <a href="../export-youtube-playlist-to-csv/">How to export a YouTube playlist to CSV</a> · <a href="../../wl-cleaner/">Watch Later Cleaner privacy policy</a><br>
+    Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.</p>
+  </main>
+  <footer>
+    <p>© 2026 沈阳三余有书科技有限公司 (Shenyang Sanyu Youshu Technology Co., Ltd.)</p>
+  </footer>
+</body>
+</html>
