@@ -82,3 +82,9 @@ code { font-size: 0.88em; background: #f1f1f1; padding: 0.05em 0.3em; border-rad
 .toc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 1rem 0.6rem 2rem; }
 .cta { display: inline-block; background: var(--accent); color: #fff; padding: 0.55rem 0.95rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
 .cta:hover { background: #a00; }
+
+.hero-cta { margin: 1.1rem 0 0; }
+.hero-cta .cta { margin: 0.25rem 0.5rem 0.25rem 0; }
+.hero-cta .cta-alt { background: #1a1a1a; }
+.hero-cta .cta-alt:hover { background: #000; }
+.cta-note { color: var(--muted); font-size: 0.88rem; margin: 0.45rem 0 0; }
