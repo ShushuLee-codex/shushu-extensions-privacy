@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Takeout Watch Later Export Has No Video Titles? Get a Readable CSV</title>
+  <meta name="description" content="Google Takeout exports YouTube Watch Later as Watch later-videos.csv with only video IDs and save dates. Here is why, and how to export Watch Later with titles, channels and durations.">
+  <link rel="canonical" href="https://shushulee-codex.github.io/shushu-extensions-privacy/guides/google-takeout-youtube-watch-later-no-titles/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Shushu YouTube extensions">
+  <meta property="og:title" content="Google Takeout Watch Later Export Has No Video Titles? Get a Readable CSV">
+  <meta property="og:description" content="Google Takeout exports YouTube Watch Later as Watch later-videos.csv with only video IDs and save dates. Here is why, and how to export Watch Later with titles, channels and durations.">
+  <meta property="og:url" content="https://shushulee-codex.github.io/shushu-extensions-privacy/guides/google-takeout-youtube-watch-later-no-titles/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Google Takeout Watch Later Export Has No Video Titles? Get a Readable CSV">
+  <meta name="twitter:description" content="Google Takeout exports YouTube Watch Later as Watch later-videos.csv with only video IDs and save dates. Here is why, and how to export Watch Later with titles, channels and durations.">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Google Takeout export my YouTube Watch Later list without video titles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Takeout exports the playlist record itself. A playlist stores which videos were saved and when, so Watch later-videos.csv contains the video ID and the time you saved each video, but not the title, channel or duration, which belong to the video."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is Watch Later in a Google Takeout download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unzip the Takeout archive and open the YouTube and YouTube Music folder, then playlists. The Watch Later file is usually named Watch later-videos.csv. If you do not see it, check that playlists were included when you created the export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get my Watch Later list with titles, channels and durations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open youtube.com/playlist?list=WL in Chrome and use Watch Later Cleaner for YouTube or Playlist Exporter for YouTube. Both read the Watch Later page in your browser and save a UTF-8 CSV with position, title, video link, video ID, channel, channel URL, duration and availability. Watch Later Cleaner also records the watched percentage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add titles to a Takeout Watch Later CSV I already downloaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for videos that are still public. In Excel or Google Sheets you can turn each ID into a link with a formula such as =\"https://www.youtube.com/watch?v=\"&A2, or look up titles in batches of up to 50 IDs with the YouTube Data API videos.list method. Deleted or private videos no longer return a title."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Google Takeout Watch Later export has no video titles? How to get a readable CSV",
+  "description": "Why the Google Takeout Watch Later file only lists video IDs, where to find it, and how to export Watch Later with titles, links, channels and durations.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "mainEntityOfPage": "https://shushulee-codex.github.io/shushu-extensions-privacy/guides/google-takeout-youtube-watch-later-no-titles/",
+  "author": {
+    "@type": "Organization",
+    "name": "Shenyang Sanyu Youshu Technology Co., Ltd."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Shenyang Sanyu Youshu Technology Co., Ltd."
+  }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="sitenav" aria-label="Site">
+      <a href="../../">Home</a> · <a href="../../faq/">FAQ</a> · <a href="../export-youtube-playlist-to-csv/">Export to CSV</a> · <a href="../clear-youtube-watch-later/">Clear Watch Later</a>
+    </nav>
+    <p class="brand">Shenyang Sanyu Youshu Technology Co., Ltd.</p>
+    <h1>Google Takeout Watch Later export has no video titles? How to get a readable CSV</h1>
+    <p class="lede">You exported your YouTube data with Google Takeout to back up Watch Later, opened the file, and found a column of 11-character video IDs with no titles. That is how Takeout works. Here is where the file is, why titles are missing, and how to get a Watch Later backup you can actually read, sort and search.</p>
+    <p class="updated">Updated 26 December 2026</p>
+    <div class="hero-cta">
+      <a class="cta" href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Export Watch Later with titles — install free</a>
+      <p class="cta-note">Watch Later Cleaner for YouTube: free Chrome extension, saves Watch Later to CSV with titles, links, channels, durations and watched percentage. No sign-in, runs locally.</p>
+    </div>
+  </header>
+  <main>
+    <div class="callout"><strong>Short answer:</strong> Takeout's <code>Watch later-videos.csv</code> lists only the video ID and the time each video was saved. To get titles, channels and durations, export Watch Later straight from the Watch Later page in your browser, which shows that information on screen.</div>
+
+    <nav aria-label="On this page">
+      <ol class="toc">
+        <li><a href="#where">Where Watch Later is in a Google Takeout download</a></li>
+        <li><a href="#why">Why the Watch Later file has no titles</a></li>
+        <li><a href="#direct">Export Watch Later with titles directly from YouTube</a></li>
+        <li><a href="#existing">If you only have the Takeout file</a></li>
+        <li><a href="#compare">Takeout vs browser export</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="where">
+      <h2>Where Watch Later is in a Google Takeout download</h2>
+      <ol>
+        <li>Go to <a href="https://takeout.google.com/">takeout.google.com</a>, choose <strong>Deselect all</strong>, then tick <strong>YouTube and YouTube Music</strong>.</li>
+        <li>Under the data selection, make sure <strong>playlists</strong> is included, then create the export and wait for Google's email.</li>
+        <li>Unzip the download and open <code>Takeout/YouTube and YouTube Music/playlists/</code>. Watch Later is usually saved as <code>Watch later-videos.csv</code>, next to one CSV per playlist.</li>
+      </ol>
+      <p>Open that file in a spreadsheet and you will normally see two columns: a video ID such as <code>jNQXAC9IVRw</code> and a timestamp showing when you saved the video.</p>
+    </section>
+
+    <section id="why">
+      <h2>Why the Watch Later file has no titles</h2>
+      <p>A playlist is a list of video IDs plus the order and time they were added. Titles, channel names and durations belong to each video, not to the playlist, and Takeout does not look them up when it builds the export. So nothing is broken: the file is complete as a list of IDs, but it is hard to read.</p>
+      <ul>
+        <li>You cannot tell which video an ID refers to without opening it.</li>
+        <li>You cannot sort or filter by channel, title or length.</li>
+        <li>If a saved video is later deleted, the ID alone will not tell you what it was.</li>
+      </ul>
+    </section>
+
+    <section id="direct">
+      <h2>Export Watch Later with titles directly from YouTube</h2>
+      <p>Your Watch Later page already shows each video's title, channel and length. A browser extension can read that page and save it as a spreadsheet, with no Takeout request and no waiting.</p>
+      <ol>
+        <li>Install <a href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Watch Later Cleaner for YouTube</a> (or <a href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Playlist Exporter for YouTube</a>) from the Chrome Web Store. Both are free and need no account.</li>
+        <li>Open <a href="https://www.youtube.com/playlist?list=WL">youtube.com/playlist?list=WL</a> while signed in.</li>
+        <li>If you also want deleted or private videos in the backup, open the three-dot menu under the Watch Later heading and choose <strong>Show unavailable videos</strong>.</li>
+        <li>Click the extension icon and load the list. Long lists are scrolled automatically with live progress.</li>
+        <li>Download the <strong>CSV</strong>. It is UTF-8, so it opens correctly in Excel, Google Sheets and Numbers.</li>
+      </ol>
+      <p>Each row has the position, title, video link, video ID, channel name, channel link, duration and an availability flag. Watch Later Cleaner also adds the watched percentage, which helps you decide what to remove later.</p>
+      <p><a class="cta" href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Get Watch Later Cleaner for YouTube (free)</a></p>
+    </section>
+
+    <section id="existing">
+      <h2>If you only have the Takeout file</h2>
+      <p>If you can no longer open the account or the list, you can still make the Takeout CSV more useful:</p>
+      <ul>
+        <li><strong>Make IDs clickable:</strong> if the video IDs are in column A starting at row 2, enter <code>="https://www.youtube.com/watch?v="&amp;A2</code> in the next column and fill down.</li>
+        <li><strong>Look up titles:</strong> the YouTube Data API <code>videos.list</code> method accepts up to 50 IDs per request and returns titles, channels and durations for videos that are still public.</li>
+        <li><strong>Deleted videos:</strong> neither YouTube nor the API returns titles for deleted or private videos. Try searching the video ID on the web or checking the watch URL in the Wayback Machine.</li>
+      </ul>
+    </section>
+
+    <section id="compare">
+      <h2>Takeout vs browser export</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Google Takeout <code>Watch later-videos.csv</code></th><th>Watch Later Cleaner / Playlist Exporter</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Video ID</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Time saved</td><td>Included</td><td>Not included (position in the list is included)</td></tr>
+            <tr><td>Video title</td><td>Missing</td><td>Included</td></tr>
+            <tr><td>Clickable video link</td><td>Missing</td><td>Included</td></tr>
+            <tr><td>Channel name and link</td><td>Missing</td><td>Included</td></tr>
+            <tr><td>Duration</td><td>Missing</td><td>Included</td></tr>
+            <tr><td>Watched percentage</td><td>Missing</td><td>Included with Watch Later Cleaner</td></tr>
+            <tr><td>Wait time</td><td>Wait for Google's email</td><td>Instant in your browser</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>Why does Google Takeout export my YouTube Watch Later list without video titles?</h3>
+      <p>Google Takeout exports the playlist record itself. A playlist stores which videos were saved and when, so Watch later-videos.csv contains the video ID and the time you saved each video, but not the title, channel or duration, which belong to the video.</p>
+      <h3>Where is Watch Later in a Google Takeout download?</h3>
+      <p>Unzip the Takeout archive and open the YouTube and YouTube Music folder, then playlists. The Watch Later file is usually named Watch later-videos.csv. If you do not see it, check that playlists were included when you created the export.</p>
+      <h3>How do I get my Watch Later list with titles, channels and durations?</h3>
+      <p>Open <code>youtube.com/playlist?list=WL</code> in Chrome and use <a href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Watch Later Cleaner for YouTube</a> or <a href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Playlist Exporter for YouTube</a>. Both read the Watch Later page in your browser and save a UTF-8 CSV with position, title, video link, video ID, channel, channel URL, duration and availability. Watch Later Cleaner also records the watched percentage.</p>
+      <h3>Can I add titles to a Takeout Watch Later CSV I already downloaded?</h3>
+      <p>Yes, for videos that are still public. In Excel or Google Sheets you can turn each ID into a link with a formula such as <code>="https://www.youtube.com/watch?v="&amp;A2</code>, or look up titles in batches of up to 50 IDs with the YouTube Data API <code>videos.list</code> method. Deleted or private videos no longer return a title.</p>
+    </section>
+
+    <p class="meta">Related: <a href="../export-youtube-watch-later-to-csv/">How to export YouTube Watch Later to CSV or Excel</a> · <a href="../google-takeout-youtube-playlist-missing-titles/">Google Takeout playlist missing video titles?</a> · <a href="../youtube-watch-later-5000-limit/">YouTube Watch Later 5,000 video limit</a> · <a href="../../faq/">FAQ</a> · <a href="../../wl-cleaner/">Privacy policy</a><br>
+    Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.</p>
+  </main>
+  <footer>
+    <p>© 2026 沈阳三余有书科技有限公司 (Shenyang Sanyu Youshu Technology Co., Ltd.)</p>
+  </footer>
+</body>
+</html>
