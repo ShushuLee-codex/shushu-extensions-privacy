@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Watch Later 5,000 Video Limit: How to Back Up &amp; Bulk Clear 1,000+ Videos</title>
+  <meta name="description" content="Hit YouTube's 5,000-video Watch Later limit? Learn how to back up Watch Later to CSV with full titles and safely bulk remove watched, unavailable, or 1,000+ old videos.">
+  <link rel="canonical" href="https://shushulee-codex.github.io/shushu-extensions-privacy/guides/youtube-watch-later-5000-limit/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Shushu YouTube extensions">
+  <meta property="og:title" content="YouTube Watch Later 5,000 Video Limit: How to Back Up &amp; Bulk Clear 1,000+ Videos">
+  <meta property="og:description" content="Hit YouTube's 5,000-video Watch Later limit? Learn how to back up Watch Later to CSV with full titles and safely bulk remove watched, unavailable, or 1,000+ old videos.">
+  <meta property="og:url" content="https://shushulee-codex.github.io/shushu-extensions-privacy/guides/youtube-watch-later-5000-limit/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="YouTube Watch Later 5,000 Video Limit: How to Back Up &amp; Bulk Clear 1,000+ Videos">
+  <meta name="twitter:description" content="Hit YouTube's 5,000-video Watch Later limit? Learn how to back up Watch Later to CSV with full titles and safely bulk remove watched, unavailable, or 1,000+ old videos.">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the maximum number of videos in YouTube Watch Later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YouTube caps playlists—including Watch Later—at 5,000 videos. Once your Watch Later list reaches 5,000 items, you cannot save new videos to it until you remove older ones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I clear 1,000 or 5,000 videos from Watch Later without losing them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Watch Later Cleaner for YouTube: it requires a CSV backup first (saving titles, links, channels, durations, availability and watched percentage), then lets you bulk remove all videos, only watched videos, only unavailable videos, or the first N videos at a steady pace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do hidden deleted or private videos count toward the 5,000 Watch Later limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Deleted and private videos stay in your Watch Later count even when YouTube hides them from view. Open the Watch Later three-dot menu and choose Show unavailable videos, then remove them manually or with Watch Later Cleaner's Only unavailable videos mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to clear 1,000 videos from Watch Later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Watch Later Cleaner removes about one video every 3 seconds to stay gentle on YouTube's interface, so 100 videos take about 5 minutes and 1,000 videos take about 50 minutes. You can remove in smaller batches (such as the first 200 or 500), pause and resume anytime, and download a removal log at the end."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "YouTube Watch Later 5,000 video limit: how to back up and bulk clear 1,000+ videos",
+  "description": "What happens when Watch Later hits 5,000 videos, why hidden unavailable videos eat quota, and how to back up and bulk clean safely.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "mainEntityOfPage": "https://shushulee-codex.github.io/shushu-extensions-privacy/guides/youtube-watch-later-5000-limit/",
+  "author": { "@type": "Organization", "name": "Shenyang Sanyu Youshu Technology Co., Ltd." },
+  "publisher": { "@type": "Organization", "name": "Shenyang Sanyu Youshu Technology Co., Ltd." }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="sitenav" aria-label="Site">
+      <a href="../../">Home</a> · <a href="../../faq/">FAQ</a> · <a href="../export-youtube-playlist-to-csv/">Export to CSV</a> · <a href="../clear-youtube-watch-later/">Clear Watch Later</a>
+    </nav>
+    <p class="brand">Shenyang Sanyu Youshu Technology Co., Ltd.</p>
+    <h1>YouTube Watch Later 5,000 video limit: how to back up &amp; bulk clear 1,000+ videos</h1>
+    <p class="lede">YouTube caps Watch Later at 5,000 videos. Once it is full, clicking “Save to Watch Later” stops working—and YouTube gives you no built-in “select 1,000 videos and remove” button. Here is how to free up space safely without losing videos you still care about.</p>
+    <p class="updated">Updated 26 December 2026</p>
+    <div class="hero-cta">
+      <a class="cta" href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Back up &amp; bulk clear Watch Later — install free</a>
+      <p class="cta-note">Watch Later Cleaner for YouTube: free Chrome extension, saves a CSV backup first, then removes all, watched, unavailable or the first N videos. No sign-in, runs locally.</p>
+    </div>
+  </header>
+  <main>
+    <div class="callout"><strong>Why random browser console scripts break:</strong> YouTube changes its DOM and rate-limits rapid clicks. Pasting an unverified script into DevTools can remove the wrong items or leave you with no backup. Always save a CSV copy first.</div>
+
+    <nav aria-label="On this page">
+      <ol class="toc">
+        <li><a href="#limit">Why Watch Later stops at 5,000 videos</a></li>
+        <li><a href="#hidden">Hidden deleted &amp; private videos eat your limit</a></li>
+        <li><a href="#workflow">Safe 3-step workflow to clear 1,000+ videos</a></li>
+        <li><a href="#batches">Recommended batch sizes and timing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="limit">
+      <h2>Why Watch Later stops at 5,000 videos</h2>
+      <p>Every YouTube playlist—including Watch Later—has a hard ceiling of 5,000 videos. When you hit 5,000, saving a new video either shows an error or silently fails. The YouTube Data API also cannot read or clear Watch Later (it returns an empty list for Watch Later), so cleanup has to happen inside your browser.</p>
+    </section>
+
+    <section id="hidden">
+      <h2>Hidden deleted &amp; private videos still count toward 5,000</h2>
+      <p>If your Watch Later list has been growing for years, hundreds of slots are often taken by deleted or private videos that YouTube hides by default.</p>
+      <ol>
+        <li>Open <a href="https://www.youtube.com/playlist?list=WL">youtube.com/playlist?list=WL</a>.</li>
+        <li>Click the three-dot menu under the Watch Later heading and choose <strong>Show unavailable videos</strong>.</li>
+        <li>Remove those dead entries first so you reclaim space without touching a single video you can still watch.</li>
+      </ol>
+    </section>
+
+    <section id="workflow">
+      <h2>Safe 3-step workflow to clear 1,000+ videos</h2>
+      <p><a href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Watch Later Cleaner for YouTube</a> is built specifically for large Watch Later lists and runs 100% locally in your browser.</p>
+      <ol>
+        <li><strong>Back up to CSV first (required):</strong> Open Watch Later, click the extension icon, and download the CSV backup. It records title, video URL, video ID, channel, duration, availability and watched percentage. Removal stays locked until the backup is saved.</li>
+        <li><strong>Start with low-regret cleanups:</strong> First choose <strong>Only unavailable videos</strong> (after clicking “Show unavailable videos” on YouTube), then <strong>Only watched videos</strong> (items with 90%+ progress).</li>
+        <li><strong>Trim the backlog in batches:</strong> Sort Watch Later by <em>Date added (oldest)</em> if you want to clear old saves first, then choose <strong>First N videos</strong> (for example 200 or 500) or <strong>All videos</strong>. The extension clicks YouTube's own “Remove from Watch later” menu item at a steady pace.</li>
+      </ol>
+      <p><a class="cta" href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Get Watch Later Cleaner for YouTube (free)</a></p>
+    </section>
+
+    <section id="batches">
+      <h2>Recommended batch sizes and timing</h2>
+      <p>Watch Later Cleaner removes about one video every 3 seconds so YouTube's UI stays responsive:</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Batch size</th><th>Approximate time</th><th>Best use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>100 videos</td><td>~5 minutes</td><td>Quick test run or clearing unavailable/watched videos</td></tr>
+            <tr><td>300 videos</td><td>~15 minutes</td><td>Freeing up room while you work in another window</td></tr>
+            <tr><td>1,000 videos</td><td>~50 minutes</td><td>Deep cleanup after a full CSV backup</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Keep the Watch Later tab open while it runs. You can pause, resume or stop at any time, and download a removal log when it finishes.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>What is the maximum number of videos in YouTube Watch Later?</h3>
+      <p>YouTube caps playlists—including Watch Later—at 5,000 videos. Once your Watch Later list reaches 5,000 items, you cannot save new videos to it until you remove older ones.</p>
+      <h3>How do I clear 1,000 or 5,000 videos from Watch Later without losing them?</h3>
+      <p>Use <a href="https://chromewebstore.google.com/detail/ekgnbklljchnfllchaaanbfkfpophehd">Watch Later Cleaner for YouTube</a>: it requires a CSV backup first (saving titles, links, channels, durations, availability and watched percentage), then lets you bulk remove all videos, only watched videos, only unavailable videos, or the first N videos at a steady pace.</p>
+      <h3>Do hidden deleted or private videos count toward the 5,000 Watch Later limit?</h3>
+      <p>Yes. Deleted and private videos stay in your Watch Later count even when YouTube hides them from view. Open the Watch Later three-dot menu and choose <strong>Show unavailable videos</strong>, then remove them manually or with Watch Later Cleaner's <strong>Only unavailable videos</strong> mode.</p>
+      <h3>How long does it take to clear 1,000 videos from Watch Later?</h3>
+      <p>Watch Later Cleaner removes about one video every 3 seconds, so 100 videos take about 5 minutes and 1,000 videos take about 50 minutes. You can remove in smaller batches (such as the first 200 or 500), pause and resume anytime, and download a removal log at the end.</p>
+    </section>
+
+    <p class="meta">Related: <a href="../clear-youtube-watch-later/">How to clear YouTube Watch Later in bulk</a> · <a href="../google-takeout-youtube-playlist-missing-titles/">Google Takeout playlist missing video titles?</a> · <a href="../../faq/">FAQ</a> · <a href="../../wl-cleaner/">Privacy policy</a><br>
+    Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.</p>
+  </main>
+  <footer>
+    <p>© 2026 沈阳三余有书科技有限公司 (Shenyang Sanyu Youshu Technology Co., Ltd.)</p>
+  </footer>
+</body>
+</html>

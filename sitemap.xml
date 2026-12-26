@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/faq/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/guides/export-youtube-playlist-to-csv/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/guides/clear-youtube-watch-later/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/guides/google-takeout-youtube-playlist-missing-titles/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/guides/youtube-watch-later-5000-limit/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/playlist-exporter/</loc></url>
   <url><loc>https://shushulee-codex.github.io/shushu-extensions-privacy/wl-cleaner/</loc></url>
 </urlset>

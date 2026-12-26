@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Takeout YouTube Playlist Missing Video Titles? How to Export Titles &amp; URLs</title>
+  <meta name="description" content="Why Google Takeout YouTube playlist CSV files only show Video IDs without titles, and how to export full video titles, links, channels and durations to CSV, Excel, JSON or TXT.">
+  <link rel="canonical" href="https://shushulee-codex.github.io/shushu-extensions-privacy/guides/google-takeout-youtube-playlist-missing-titles/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Shushu YouTube extensions">
+  <meta property="og:title" content="Google Takeout YouTube Playlist Missing Video Titles? How to Export Titles &amp; URLs">
+  <meta property="og:description" content="Why Google Takeout YouTube playlist CSV files only show Video IDs without titles, and how to export full video titles, links, channels and durations to CSV, Excel, JSON or TXT.">
+  <meta property="og:url" content="https://shushulee-codex.github.io/shushu-extensions-privacy/guides/google-takeout-youtube-playlist-missing-titles/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Google Takeout YouTube Playlist Missing Video Titles? How to Export Titles &amp; URLs">
+  <meta name="twitter:description" content="Why Google Takeout YouTube playlist CSV files only show Video IDs without titles, and how to export full video titles, links, channels and durations to CSV, Excel, JSON or TXT.">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Google Takeout only export YouTube video IDs instead of video titles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Takeout exports your account's playlist records as CSV files containing the Video ID and the timestamp each video was added. It does not look up video metadata such as titles, channel names or durations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I export a YouTube playlist with full video titles and clickable URLs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the playlist on YouTube and use Playlist Exporter for YouTube, a free Chrome extension that reads the playlist page locally in your browser and exports position, title, video link, video ID, channel name, channel link, duration and availability to UTF-8 CSV, JSON or TXT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Playlist Exporter work on playlists with more than 1,000 videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It scrolls the playlist page automatically and shows live progress, with no item cap up to YouTube's own 5,000-video playlist limit. No API key or sign-in to the extension is needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I recover titles for already-deleted videos from a Google Takeout CSV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once a video is deleted or made private, neither YouTube's playlist page nor the YouTube Data API returns its original title. For deleted videos, you can search the 11-character Video ID on the web or look up https://www.youtube.com/watch?v=VIDEO_ID in the Wayback Machine. Exporting your playlist with titles before videos disappear avoids losing them."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Google Takeout YouTube playlist missing video titles: how to export titles and URLs",
+  "description": "Why Google Takeout playlist CSVs only contain Video IDs and how to get a readable CSV with titles, channels, durations and links.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "mainEntityOfPage": "https://shushulee-codex.github.io/shushu-extensions-privacy/guides/google-takeout-youtube-playlist-missing-titles/",
+  "author": { "@type": "Organization", "name": "Shenyang Sanyu Youshu Technology Co., Ltd." },
+  "publisher": { "@type": "Organization", "name": "Shenyang Sanyu Youshu Technology Co., Ltd." }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="sitenav" aria-label="Site">
+      <a href="../../">Home</a> · <a href="../../faq/">FAQ</a> · <a href="../export-youtube-playlist-to-csv/">Export to CSV</a> · <a href="../clear-youtube-watch-later/">Clear Watch Later</a>
+    </nav>
+    <p class="brand">Shenyang Sanyu Youshu Technology Co., Ltd.</p>
+    <h1>Google Takeout YouTube playlist missing video titles? How to export titles &amp; URLs</h1>
+    <p class="lede">If you downloaded your YouTube playlists from Google Takeout and opened the CSV only to see 11-character Video IDs and timestamps with no titles, nothing went wrong with your download. Here is why Takeout does that and how to get a readable spreadsheet instead.</p>
+    <p class="updated">Updated 26 December 2026</p>
+    <div class="hero-cta">
+      <a class="cta" href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Export playlist with titles &amp; URLs — install free</a>
+      <p class="cta-note">Playlist Exporter for YouTube: free Chrome extension, exports titles, links, channels and durations to CSV / JSON / TXT. No API key, runs locally.</p>
+    </div>
+  </header>
+  <main>
+    <div class="callout"><strong>Why your Takeout CSV looks empty of details:</strong> Google Takeout exports only the raw playlist record (<code>Video Id</code> and <code>Time Added</code>). It omits video titles, channel names, URLs and durations by design.</div>
+
+    <nav aria-label="On this page">
+      <ol class="toc">
+        <li><a href="#why">What Google Takeout actually gives you</a></li>
+        <li><a href="#fast-way">Fastest fix: export directly with titles and links</a></li>
+        <li><a href="#existing-csv">If you only have a Takeout CSV (no access to the playlist)</a></li>
+        <li><a href="#compare">Takeout CSV vs Playlist Exporter CSV</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="why">
+      <h2>What Google Takeout actually gives you</h2>
+      <p>Inside a Google Takeout archive, the <code>YouTube and YouTube Music/playlists/</code> folder contains one CSV file per playlist. Each row looks like an 11-character ID (for example <code>dQw4w9WgXcQ</code>) and a UTC timestamp.</p>
+      <ul>
+        <li>No video title.</li>
+        <li>No clickable <code>https://www.youtube.com/watch?v=…</code> link.</li>
+        <li>No channel name or video duration.</li>
+        <li>Cannot export playlists created by other people.</li>
+      </ul>
+      <p>If your goal is a readable backup in Excel or Google Sheets so you still know what every video was if it gets deleted later, a list of IDs alone is not enough.</p>
+    </section>
+
+    <section id="fast-way">
+      <h2>Fastest fix: export directly from YouTube with titles and links</h2>
+      <p>If you can still open the playlist in Chrome or Edge, you do not need to write a script to look up every Video ID. <a href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Playlist Exporter for YouTube</a> reads the playlist page locally in your browser and saves a clean UTF-8 CSV, JSON or TXT file.</p>
+      <ol>
+        <li>Install <a href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Playlist Exporter for YouTube</a> from the Chrome Web Store (free, no account required).</li>
+        <li>Open your playlist page on YouTube (<code>youtube.com/playlist?list=…</code>), including Watch Later or any public playlist.</li>
+        <li>Click the extension icon and click <strong>Load</strong>. For long playlists, it scrolls automatically and shows live progress (for example, “Loaded 600 of 1,420”) up to YouTube's 5,000-video limit.</li>
+        <li>Download <strong>CSV</strong> (opens cleanly in Excel and Google Sheets with UTF-8), <strong>JSON</strong>, or <strong>TXT</strong> (one URL per line), or copy straight to the clipboard.</li>
+      </ol>
+      <p>Every row includes position, video title, clickable video URL, video ID, channel name, channel URL, duration and an availability flag, with duplicates removed.</p>
+      <p><a class="cta" href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Get Playlist Exporter for YouTube (free)</a></p>
+    </section>
+
+    <section id="existing-csv">
+      <h2>If you only have a Takeout CSV (no access to the playlist)</h2>
+      <p>If the original account is closed or you only have the Takeout file left, you have two workarounds:</p>
+      <ul>
+        <li><strong>Turn Video IDs into clickable links in Excel or Sheets:</strong> if column A holds <code>Video Id</code> starting at row 2, put <code>="https://www.youtube.com/watch?v="&amp;A2</code> in the next column and fill down.</li>
+        <li><strong>Fetch titles for still-live videos via YouTube Data API v3:</strong> batch up to 50 IDs per request to <code>videos.list?part=snippet,contentDetails&amp;id=ID1,ID2,…</code> using a Google Cloud API key.</li>
+        <li><strong>Look up deleted videos:</strong> the API cannot return titles for deleted or private videos, so try searching the 11-character Video ID in a search engine or checking <code>https://www.youtube.com/watch?v=VIDEO_ID</code> on the Wayback Machine.</li>
+      </ul>
+    </section>
+
+    <section id="compare">
+      <h2>Takeout CSV vs Playlist Exporter CSV</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Google Takeout CSV</th><th>Playlist Exporter for YouTube</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Video title</td><td>Missing</td><td>Included</td></tr>
+            <tr><td>Clickable video URL</td><td>Missing (ID only)</td><td>Included</td></tr>
+            <tr><td>Channel name &amp; URL</td><td>Missing</td><td>Included</td></tr>
+            <tr><td>Video duration</td><td>Missing</td><td>Included</td></tr>
+            <tr><td>Availability flag</td><td>Missing</td><td>Included</td></tr>
+            <tr><td>Other people's public playlists</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Wait time</td><td>Minutes to hours</td><td>Instant in your browser</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>Why does Google Takeout only export YouTube video IDs instead of video titles?</h3>
+      <p>Google Takeout exports your account's playlist records as CSV files containing the Video ID and the timestamp each video was added. It does not look up video metadata such as titles, channel names or durations.</p>
+      <h3>How can I export a YouTube playlist with full video titles and clickable URLs?</h3>
+      <p>Open the playlist on YouTube and use <a href="https://chromewebstore.google.com/detail/lmmnokoophoddddlkpkmjlojlnlnipja">Playlist Exporter for YouTube</a>, a free Chrome extension that reads the playlist page locally in your browser and exports position, title, video link, video ID, channel name, channel link, duration and availability to UTF-8 CSV, JSON or TXT.</p>
+      <h3>Does Playlist Exporter work on playlists with more than 1,000 videos?</h3>
+      <p>Yes. It scrolls the playlist page automatically and shows live progress, with no item cap up to YouTube's own 5,000-video playlist limit. No API key or sign-in to the extension is needed.</p>
+      <h3>Can I recover titles for already-deleted videos from a Google Takeout CSV?</h3>
+      <p>Once a video is deleted or made private, neither YouTube's playlist page nor the YouTube Data API returns its original title. For deleted videos, search the 11-character Video ID on the web or look up the watch URL in the Wayback Machine. Exporting your playlist with titles before videos disappear avoids losing them.</p>
+    </section>
+
+    <p class="meta">Related: <a href="../export-youtube-playlist-to-csv/">How to export a YouTube playlist to CSV, Excel, JSON or TXT</a> · <a href="../youtube-watch-later-5000-limit/">YouTube Watch Later 5,000 video limit</a> · <a href="../../faq/">FAQ</a> · <a href="../../playlist-exporter/">Privacy policy</a><br>
+    Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.</p>
+  </main>
+  <footer>
+    <p>© 2026 沈阳三余有书科技有限公司 (Shenyang Sanyu Youshu Technology Co., Ltd.)</p>
+  </footer>
+</body>
+</html>
